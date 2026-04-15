@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>贪吃蛇</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Minimal Arcade</p>
+          <h1>贪吃蛇</h1>
+        </div>
+        <button id="pause-button" class="ghost-button" type="button">暂停</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span>分数</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>最高分</span>
+          <strong id="best-score">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>等级</span>
+          <strong id="level">1</strong>
+        </div>
+      </div>
+
+      <p class="hint">方向键或 WASD 控制，空格开始，P 暂停/继续。</p>
+    </section>
+
+    <section class="board-wrap">
+      <canvas id="game" width="400" height="400" aria-label="贪吃蛇游戏画布"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <p id="message">按空格开始游戏</p>
+          <p id="sub-message" class="sub-message">吃到食物会逐渐加速。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="触屏方向控制">
+      <button class="control-button up" type="button" data-direction="up">↑</button>
+      <button class="control-button left" type="button" data-direction="left">←</button>
+      <button class="control-button down" type="button" data-direction="down">↓</button>
+      <button class="control-button right" type="button" data-direction="right">→</button>
+    </section>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
