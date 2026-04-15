@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>本地待办清单</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <div class="layout">
+          <section class="main-panel">
+            <div class="hero">
+              <p class="eyebrow">Local Todo</p>
+              <h1>本地待办清单</h1>
+              <p class="subtitle">保留轻量结构，但把日常使用需要的搜索、筛选、编辑和清理能力补齐。</p>
+            </div>
+
+            <form id="todo-form" class="todo-form">
+              <input
+                id="todo-input"
+                name="title"
+                type="text"
+                placeholder="输入新的任务内容，例如：整理日报"
+                autocomplete="off"
+                maxlength="120"
+                required
+              />
+              <button type="submit">添加任务</button>
+            </form>
+
+            <div id="message-bar" class="message-bar" aria-live="polite"></div>
+
+            <div class="toolbar">
+              <div class="search-box">
+                <input id="search-input" type="search" placeholder="搜索任务标题" />
+              </div>
+              <div class="filters" id="filters">
+                <button type="button" class="filter-button active" data-filter="all">全部</button>
+                <button type="button" class="filter-button" data-filter="active">未完成</button>
+                <button type="button" class="filter-button" data-filter="completed">已完成</button>
+              </div>
+            </div>
+
+            <div class="summary-row">
+              <span id="todo-count">正在加载任务...</span>
+              <button id="clear-completed-button" type="button" class="ghost-button">清空已完成</button>
+            </div>
+
+            <ul id="todo-list" class="todo-list"></ul>
+          </section>
+
+          <aside class="side-panel">
+            <div class="side-card">
+              <p class="side-label">Python 辅助服务</p>
+              <h2>状态与建议</h2>
+              <p id="python-time" class="side-copy">时间服务读取中...</p>
+              <p id="python-focus" class="focus-copy">正在生成今日建议...</p>
+              <p id="python-health" class="health-copy">健康状态检查中...</p>
+            </div>
+
+            <div class="side-card">
+              <p class="side-label">使用说明</p>
+              <ul class="tips-list">
+                <li>双击任务标题可直接编辑。</li>
+                <li>搜索会实时过滤当前任务。</li>
+                <li>筛选器可查看未完成或已完成事项。</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <template id="todo-item-template">
+      <li class="todo-item">
+        <label class="todo-check">
+          <input type="checkbox" />
+          <span class="checkmark"></span>
+        </label>
+        <div class="todo-content">
+          <span class="todo-title"></span>
+          <input class="todo-edit-input" type="text" maxlength="120" />
+        </div>
+        <div class="todo-actions">
+          <button class="edit-button" type="button">编辑</button>
+          <button class="delete-button" type="button">删除</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
